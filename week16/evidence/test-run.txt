@@ -1,0 +1,20 @@
+INFOMAN1 Week 16 application test evidence
+Date: 2026-12-11
+Application: C:\Users\Maureen Angelo\finals
+Branch/worktree: finals
+Command: .\mvnw.cmd test
+Maven: 3.9.11
+JDK: 24.0.2 (compiler release 17)
+Spring Boot: 3.5.6
+Test database: H2 2.3.232, Spring profile h2
+
+Actual result:
+Tests run: 19, Failures: 0, Errors: 0, Skipped: 0
+BUILD SUCCESS
+
+Coverage includes application startup, session authentication, reader and manager
+authorization, product/category CRUD, validation, missing records, duplicate category,
+inventory report filtering, and successful/rollback restock behavior.
+
+Limit: this is an H2 application-suite result. It is not a MySQL constraint,
+FK, EXPLAIN, or restricted-account result.
