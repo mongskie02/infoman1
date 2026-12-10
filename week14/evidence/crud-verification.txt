@@ -1,0 +1,31 @@
+INFOMAN1 Week 14 CRUD Verification
+
+Domain: product inventory
+Principal resources: products and product_categories
+
+Product list/detail:
+- GET /api/products?page=0&size=10 -> 200, JSON page containing product rows
+- GET /api/products/1 -> 200, seeded product detail
+- GET /api/products/999999 -> 404 NOT_FOUND
+
+Product create/update/delete:
+- POST /api/products with required name, price, categoryId, and supplierId -> 201
+- PUT /api/products/{id} with complete values -> 200
+- PATCH /api/products/{id} with changed price -> 200
+- DELETE /api/products/{id} -> 204
+- POST with blank name or negative price -> 400 VALIDATION_ERROR
+- POST/PUT with a missing category or supplier -> 404 NOT_FOUND
+
+Category create/list/detail/update/delete:
+- POST /api/categories -> 201
+- GET /api/categories -> 200
+- GET /api/categories/{id} -> 200
+- PUT /api/categories/{id} -> 200
+- DELETE /api/categories/{id} on a referenced category -> 409 CONFLICT
+- GET/PUT/DELETE on category 999999 -> 404 NOT_FOUND
+
+Database evidence:
+- Required columns, FK constraints, stock nonnegative check, and category unique constraint
+  are present in the Week 14 schema.
+- Bound JPA repository parameters are used for PK lookup and row locking.
+

@@ -1,0 +1,17 @@
+INFOMAN1 Week 14 Executed Maven Evidence
+Date: 2026-12-11
+Location: C:\Users\Maureen Angelo\week15
+Profile: h2
+
+Command:
+  mvn test
+
+Executed result:
+  Tests run: 13, Failures: 0, Errors: 0, Skipped: 0
+  BUILD SUCCESS
+
+Relevant executed test:
+  restockIsAtomicAndControlledPostWriteFailureRollsBack
+
+The test suite also executed product/category CRUD, invalid input,
+missing-resource, authentication, and authorization cases.

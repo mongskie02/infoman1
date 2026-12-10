@@ -1,0 +1,30 @@
+INFOMAN1 Week 14 Application Transaction Evidence
+
+Command:
+mvn test
+
+Executed test:
+restockIsAtomicAndControlledPostWriteFailureRollsBack
+
+Before state:
+- Product 1 stock recorded by productRepository.findById
+- StockMovement count recorded
+
+Success operation:
+- POST /api/workflows/restock
+- JSON: {"productId":1,"quantity":5}
+- Expected 200
+- Product stock increases by exactly 5
+- StockMovement count increases by exactly 1
+
+Failure operation:
+- ProductService.restock(RestockRequest(1, 7), true)
+- Product row and movement are written, then IllegalStateException is thrown
+- @Transactional receives an uncaught runtime exception
+- Product stock returns to the success-state value
+- StockMovement count returns to the success-state count
+
+Expected Maven result:
+Tests run: 13, Failures: 0, Errors: 0, Skipped: 0
+BUILD SUCCESS
+
