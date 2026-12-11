@@ -1,0 +1,134 @@
+﻿.\mvnw.cmd : WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+At line:2 char:1
++ .\mvnw.cmd clean verify *> .\docs\week17\evidence\build-and-startup-o ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (WARNING: A term...has been called:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+WARNING: sun.misc.Unsafe::staticFieldBase has been called by com.google.inject.internal.aop.HiddenClassDefiner (file:/C
+:/Users/Maureen%20Angelo/.m2/wrapper/dists/apache-maven-3.9.11/03d7e36a140982eea48e22c1dcac01d8862b2550b2939e09a0809bbc
+5182a5bc/lib/guice-5.1.0-classes.jar)
+WARNING: Please consider reporting this to the maintainers of class com.google.inject.internal.aop.HiddenClassDefiner
+WARNING: sun.misc.Unsafe::staticFieldBase will be removed in a future release
+[INFO] Scanning for projects...
+[INFO]
+[INFO] ---------------------< com.zilpher:week17-webdev2 >---------------------
+[INFO] Building week17-webdev2 1.0.0-week17
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO]
+[INFO] --- clean:3.4.1:clean (default-clean) @ week17-webdev2 ---
+[INFO] Deleting C:\Users\Maureen Angelo\week17\target
+[INFO]
+[INFO] --- resources:3.3.1:resources (default-resources) @ week17-webdev2 ---
+[INFO] Copying 2 resources from src\main\resources to target\classes
+[INFO] Copying 5 resources from src\main\resources to target\classes
+[INFO]
+[INFO] --- compiler:3.14.0:compile (default-compile) @ week17-webdev2 ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 27 source files with javac [debug parameters release 17] to target\classes
+[INFO]
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ week17-webdev2 ---
+[INFO] skip non existing resourceDirectory C:\Users\Maureen Angelo\week17\src\test\resources
+[INFO]
+[INFO] --- compiler:3.14.0:testCompile (default-testCompile) @ week17-webdev2 ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 1 source file with javac [debug parameters release 17] to target\test-classes
+[INFO]
+[INFO] --- surefire:3.5.4:test (default-test) @ week17-webdev2 ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO]
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.zilpher.webdev2.Webdev2ApplicationTests
+15:14:07.443 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [com.zilpher.webdev2.Webdev2ApplicationTests]: Webdev2ApplicationTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+15:14:07.595 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.zilpher.webdev2.Webdev2Application for test class com.zilpher.webdev2.Webdev2ApplicationTests
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.5.6)
+
+2026-12-09T15:14:08.095+08:00  INFO 22332 --- [week17-webdev2] [           main] c.z.webdev2.Webdev2ApplicationTests      : Starting Webdev2ApplicationTests using Java 24.0.2 with PID 22332 (started by Maureen Angelo in C:\Users\Maureen Angelo\week17)
+2026-12-09T15:14:08.097+08:00  INFO 22332 --- [week17-webdev2] [           main] c.z.webdev2.Webdev2ApplicationTests      : The following 1 profile is active: "h2"
+2026-12-09T15:14:08.871+08:00  INFO 22332 --- [week17-webdev2] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-09T15:14:08.952+08:00  INFO 22332 --- [week17-webdev2] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 70 ms. Found 4 JPA repository interfaces.
+2026-12-09T15:14:09.562+08:00  INFO 22332 --- [week17-webdev2] [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-12-09T15:14:09.639+08:00  INFO 22332 --- [week17-webdev2] [           main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.6.29.Final
+2026-12-09T15:14:09.680+08:00  INFO 22332 --- [week17-webdev2] [           main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-12-09T15:14:10.094+08:00  INFO 22332 --- [week17-webdev2] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-09T15:14:10.129+08:00  INFO 22332 --- [week17-webdev2] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-09T15:14:10.377+08:00  INFO 22332 --- [week17-webdev2] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection conn0: url=jdbc:h2:file:./target/release-h2/uat user=SA
+2026-12-09T15:14:10.379+08:00  INFO 22332 --- [week17-webdev2] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-09T15:14:10.409+08:00  WARN 22332 --- [week17-webdev2] [           main] org.hibernate.orm.deprecation            : HHH90000025: H2Dialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-12-09T15:14:10.432+08:00  INFO 22332 --- [week17-webdev2] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-1)']
+	Database driver: undefined/unknown
+	Database version: 2.3.232
+	Autocommit mode: undefined/unknown
+	Isolation level: undefined/unknown
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-09T15:14:11.338+08:00  INFO 22332 --- [week17-webdev2] [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-09T15:14:11.406+08:00  INFO 22332 --- [week17-webdev2] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-09T15:14:11.703+08:00  INFO 22332 --- [week17-webdev2] [           main] o.s.d.j.r.query.QueryEnhancerFactory     : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-12-09T15:14:12.389+08:00  INFO 22332 --- [week17-webdev2] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name userDetailsService
+2026-12-09T15:14:12.465+08:00  INFO 22332 --- [week17-webdev2] [           main] o.s.b.a.w.s.WelcomePageHandlerMapping    : Adding welcome page: class path resource [static/index.html]
+2026-12-09T15:14:13.010+08:00  INFO 22332 --- [week17-webdev2] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-09T15:14:13.010+08:00  INFO 22332 --- [week17-webdev2] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-09T15:14:13.011+08:00  INFO 22332 --- [week17-webdev2] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-12-09T15:14:13.031+08:00  INFO 22332 --- [week17-webdev2] [           main] c.z.webdev2.Webdev2ApplicationTests      : Started Webdev2ApplicationTests in 5.252 seconds (process running for 6.673)
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of
+the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation:
+https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+WARNING: A Java agent has been loaded dynamically (C:\Users\Maureen
+Angelo\.m2\repository\net\bytebuddy\byte-buddy-agent\1.17.7\byte-buddy-agent-1.17.7.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+Java HotSpot(TM) 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap
+classpath has been appended
+2026-12-09T15:14:13.974+08:00  WARN 22332 --- [week17-webdev2] [           main] ration$PageModule$WarningLoggingModifier : Serializing PageImpl instances as-is is not supported, meaning that there is no guarantee about the stability of the resulting JSON structure!
+	For a stable JSON structure, please use Spring Data's PagedModel (globally via @EnableSpringDataWebSupport(pageSerializationMode = VIA_DTO))
+	or Spring HATEOAS and Spring Data's PagedResourcesAssembler as documented in https://docs.spring.io/spring-data/commons/reference/repositories/core-extensions.html#core.web.pageables.
+
+[INFO] Tests run: 13, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 7.399 s -- in com.zilpher.webdev2.Webdev2ApplicationTests
+[INFO]
+[INFO] Results:
+[INFO]
+[INFO] Tests run: 13, Failures: 0, Errors: 0, Skipped: 0
+[INFO]
+[INFO]
+[INFO] --- jar:3.4.2:jar (default-jar) @ week17-webdev2 ---
+[INFO] Building jar: C:\Users\Maureen Angelo\week17\target\week17-webdev2-1.0.0-week17.jar
+[INFO]
+[INFO] --- spring-boot:3.5.6:repackage (repackage) @ week17-webdev2 ---
+[INFO] Replacing main artifact C:\Users\Maureen Angelo\week17\target\week17-webdev2-1.0.0-week17.jar with repackaged archive, adding nested dependencies in BOOT-INF/.
+[INFO] The original artifact has been renamed to C:\Users\Maureen Angelo\week17\target\week17-webdev2-1.0.0-week17.jar.original
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  22.534 s
+[INFO] Finished at: 2026-12-09T15:14:17+08:00
+[INFO] ------------------------------------------------------------------------
+
+Packaged startup smoke test (same application source and artifact version, run earlier):
+java -jar target\week17-webdev2-1.0.0-week17.jar --spring.profiles.active=h2
+
+Observed:
+- Tomcat started on port 8080
+- GET /api/health -> HTTP 200 {"status":"UP"}
+- GET /api/health/db -> HTTP 200 {"database":"reachable","status":"UP"}
+- GET /index.html -> HTTP 200
+- Manager login and product create succeeded
+- Process restart preserved the created product in file-backed H2
+
+IDE debugger retry on 2026-12-09:
+- No Java Debug session or process was detected after the tool timeout.
+- The VS Code Java Debug terminal reported: 'node' is not recognized as an internal or external command.
+- Node.js is absent from PATH in this environment; this is a debugger-launch tooling blocker, not a Maven build failure.

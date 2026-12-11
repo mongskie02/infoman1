@@ -1,0 +1,77 @@
+INFOMAN1/WEBDEV2 Week 17 Database Release - Execution Order
+==============================================================
+
+Version: 1.0.0-week17
+Target Database: compro2_week17
+MySQL Version: 8.0+
+Date: 2026-12-11
+
+EXECUTION SEQUENCE (run in order):
+==================================
+
+1. schema.sql
+   - Creates database, tables, indexes, and constraints
+   - Run as: Schema owner / DBA with CREATE/DROP/ALTER privileges
+   - Command: mysql -u <schema_owner> -p < schema.sql
+
+2. seed.sql
+   - Inserts fictional reference data (categories, suppliers, products, stock_movements)
+   - Run as: Schema owner (same session as schema.sql)
+   - Command: mysql -u <schema_owner> -p compro2_week17 < seed.sql
+
+3. views.sql
+   - Creates reporting views with SQL SECURITY DEFINER
+   - Run as: Schema owner (same session)
+   - Command: mysql -u <schema_owner> -p compro2_week17 < views.sql
+
+4. access_control.sql
+   - Creates restricted accounts and grants least-privilege permissions
+   - Run as: Schema owner or MySQL administrator
+   - Command: mysql -u <schema_owner> -p compro2_week17 < access_control.sql
+   - NOTE: Replace <LOCAL_*_PASSWORD> placeholders with generated credentials before execution
+
+OPTIONAL / MAINTENANCE:
+=======================
+
+5. migration.sql (for existing databases only)
+   - Adds CHECK constraints and refreshes view DEFINERs
+   - Run as: Schema owner after backup
+   - Command: mysql -u <schema_owner> -p compro2_week17 < migration.sql
+
+VERIFICATION STEPS (after each step):
+=====================================
+
+After schema.sql:
+  SHOW TABLES;
+  DESCRIBE products;
+  DESCRIBE stock_movements;
+
+After seed.sql:
+  SELECT COUNT(*) FROM product_categories;  -- expect 4
+  SELECT COUNT(*) FROM suppliers;            -- expect 4
+  SELECT COUNT(*) FROM products;             -- expect 12
+  SELECT COUNT(*) FROM stock_movements;      -- expect 5
+
+After views.sql:
+  SELECT * FROM inventory_report LIMIT 5;
+  SELECT * FROM low_stock_alert;
+  SELECT * FROM stock_movement_summary;
+
+After access_control.sql:
+  SHOW GRANTS FOR 'compro2_app'@'localhost';
+  SHOW GRANTS FOR 'compro2_report'@'localhost';
+  SHOW GRANTS FOR 'compro2_backup'@'localhost';
+
+ROLLBACK / RECOVERY:
+====================
+
+- No destructive DROP DATABASE in any release script
+- To reset: DROP DATABASE compro2_week17; then re-run from step 1
+- Migration is additive only; no data removal
+
+PORTABILITY NOTES:
+==================
+
+- View DEFINER set to executing session; re-run views.sql after restore
+- Grants use '@localhost'; adjust host if application connects from different host
+- No CREATE DATABASE/USE in dump; target database created explicitly

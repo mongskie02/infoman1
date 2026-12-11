@@ -1,0 +1,39 @@
+Week 17 build and runtime evidence
+Date: 2026-12-09
+
+Build command:
+.\mvnw.cmd clean verify
+
+Observed:
+- 27 main source files compiled
+- 13 tests run
+- 13 tests passed
+- 0 failures
+- 0 errors
+- Generated artifact:
+  C:\Users\Maureen Angelo\week17\target\week17-webdev2-1.0.0-week17.jar
+- Maven final: BUILD SUCCESS
+
+Packaged startup:
+java -jar target\week17-webdev2-1.0.0-week17.jar --spring.profiles.active=h2
+
+Observed:
+- Spring profile: h2
+- Tomcat started on port 8080
+- application started and served index.html
+- frontend_status=200
+- GET /api/health -> HTTP 200 {"status":"UP"}
+- GET /api/health/db -> HTTP 200 {"database":"reachable","status":"UP"}
+
+Authentication:
+- anonymous GET /api/me -> 401
+- reader login -> 200, ROLE_READER
+- reader POST /api/products with CSRF -> 403
+- logout -> 200, {"authenticated":false}
+- manager login -> 200, ROLE_MANAGER
+- manager POST /api/products -> id 7, "Release Restart Probe"
+
+Restart:
+- process stopped and started from the same JAR
+- GET search=Release%20Restart%20Probe -> totalElements=1
+- returned id 7, stock 0, category Electronics, supplier Northstar Supply
