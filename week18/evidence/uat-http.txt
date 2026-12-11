@@ -1,0 +1,22 @@
+Week17 UAT HTTP evidence (app pointed at RESTORED target only)
+Date: 2026-12-11
+App: finals/target/webdev2-finals-1.0.0-finals.jar
+DB_URL=jdbc:mysql://127.0.0.1:3308/compro2_restore_check?... (restored target)
+DB_USERNAME=compro2_app (least-privilege); manager session via /api/csrf + /login.
+
+GET /api/health/db -> 200 {"status":"UP","database":"reachable"}
+POST /login (manager) -> 200 {"username":"manager","authenticated":true,"roles":["ROLE_MANAGER"]}
+U1 POST /api/products {Week17 UAT Product,499.00,cat2,sup2} -> 201 id=5
+U1 GET /api/products/5 -> 200 name/category/supplier as created
+U2 PATCH /api/products/5 {price:549.00} -> 200 price 549.00; re-read confirms
+U3 DELETE /api/categories/1 -> 409 CONFLICT "Category is referenced by products..."
+   GET /api/categories afterwards still [Electronics(1), Office(2)]
+U4 GET /api/reports/inventory?search=USB -> 200 totalElements=1 USB-C Dock stock 5
+U5 POST /api/workflows/restock {productId:1,quantity:5} -> 200 stock 10
+CLEANUP DELETE /api/products/5 -> 204
+U5b SQL on target: stock before=10 movements=2; UPDATE +7 then INSERT quantity 0
+   -> ERROR 3819; afterwards stock=10 movements=2 (rollback/unchanged)
+Source compro2_finals afterwards: product1 stock=5 movements=1 (app wrote only to target)
+App stopped after probes. Process note: java launcher shim left the real JVM
+listening on 8080 after Stop-Process on the shim; killed by PID. Fixed by
+verifying the listening PID in setup.md troubleshooting.

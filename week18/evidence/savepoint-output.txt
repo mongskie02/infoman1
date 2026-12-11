@@ -1,0 +1,24 @@
+Week18 SQL savepoint evidence (final schema, disposable MySQL 26.7.0)
+Date: 2026-12-11
+Script: savepoint.sql (adapted from week14/transactions.sql to compro2_finals)
+Database before/after: product 1 = USB-C Dock, category 1 = Electronics
+(script ends in full ROLLBACK, so state is unchanged afterwards)
+
+Actual output:
+  start:        products(1)=USB-C Dock ; product_categories(1)=Electronics
+  UPDATE product name            -> product_rows_changed=1
+  SAVEPOINT after_product_update
+  UPDATE category name           -> category_rows_changed=1
+  intermediate (same transaction):
+                products(1)=USB-C Dock Before Savepoint
+                product_categories(1)=Electronics After Savepoint
+  ROLLBACK TO SAVEPOINT after_product_update
+  partial rollback state:
+                products(1)=USB-C Dock Before Savepoint   (kept)
+                product_categories(1)=Electronics          (undone)
+  ROLLBACK
+  final state:  products(1)=USB-C Dock ; product_categories(1)=Electronics
+
+Interpretation: ROLLBACK TO SAVEPOINT undoes only work after the savepoint;
+a later full ROLLBACK undoes the rest. Contrast with the restock workflow,
+which must be all-or-nothing (no savepoint used there).

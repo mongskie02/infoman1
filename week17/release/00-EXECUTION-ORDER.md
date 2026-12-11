@@ -1,0 +1,45 @@
+-- INFOMAN1 Week 17 release bundle — execution order
+-- Release: webdev2-finals 1.0.0-finals / schema v1 (frozen F4 system)
+-- Application: C:\Users\Maureen Angelo\finals (branch finals, mongskie02/webdev2)
+-- Database: MySQL 8, project database compro2_finals
+--
+-- FRESH INSTALL (new empty project database)
+--   Run as an authorized schema maintainer. Never run 01/02/03 as the runtime account.
+--   1. schema.sql          Creates compro2_finals (IF NOT EXISTS) and the 4 tables,
+--                          primary/unique keys, foreign keys and CHECK constraints.
+--                          No seed data, no view.
+--   2. seed.sql            Fictional demo rows only. Requires a current database
+--                          (step 1 ends with USE compro2_finals in the same session).
+--                          Safe to re-run: categories/suppliers use INSERT IGNORE,
+--                          products use WHERE NOT EXISTS on the product name.
+--   3. views.sql           Creates inventory_report (SQL SECURITY DEFINER).
+--                          Run as the maintainer who must own the view definition.
+--   4. access_control.sql  SANITIZED TEMPLATE — do not execute unchanged.
+--                          Copy it outside the repo, replace the two password
+--                          placeholders locally, then run as administrator.
+--                          Grants are per-database: if the project database is
+--                          renamed, replace compro2_finals in your local copy too.
+--   5. Start the application with DB_USERNAME=compro2_app (see ../setup.md).
+--      Hibernate is ddl-auto=validate: it never creates the schema.
+--
+-- EXISTING DATABASE FROM BEFORE WEEK 16 (no CHECK constraints / no view)
+--   Back up first, then run migrations/001_week16_checks_and_view.sql once.
+--   Do NOT run schema.sql expecting it to add constraints to existing tables:
+--   CREATE TABLE IF NOT EXISTS skips tables that already exist.
+--
+-- RESTORE INTO A DIFFERENTLY NAMED EMPTY DATABASE
+--   The dump deliberately contains no CREATE DATABASE / USE of the source name.
+--   1. Maintainer creates the empty target database.
+--   2. Import backup.sql with the target selected (see ../setup.md).
+--   3. Re-run views.sql with the target selected so the view's DEFINER and its
+--      underlying tables belong to the target, not the source (see
+--      ../restore_report.md, finding R1).
+--   4. Re-provision least-privilege grants for the target database name
+--      (grants are not carried by an application-database dump).
+--   5. Point a separately configured application instance at the target.
+--
+-- DESTRUCTIVE STATEMENTS
+--   None of the fresh-install steps DROP or TRUNCATE anything. DROP statements
+--   appear only in mysqldump output (DROP TABLE IF EXISTS before each CREATE),
+--   which is why the dump must be inspected and imported only into the new
+--   empty target named in ../restore_report.md.

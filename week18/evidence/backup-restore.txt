@@ -1,0 +1,24 @@
+Week17 backup/restore evidence (summary; full narrative in ../../week17/restore_report.md)
+Date: 2026-12-11
+Tools: mysql/mysqldump Ver 26.7.0, server 26.7.0 (disposable instance port 3308)
+Source: compro2_finals = release seed + one atomic restock (+5 on product 1)
+Target: compro2_restore_check (new empty database; source never dropped/overwritten)
+
+mysqldump --single-transaction --no-tablespaces --set-gtid-purged=OFF compro2_finals
+  -> week17/backup.sql (7026 bytes). Inspected: no CREATE DATABASE/USE,
+     DROP TABLE IF EXISTS per object, no users/grants/passwords,
+     view DEFINER=`root`@`localhost` (disposable maintainer).
+Import into empty compro2_restore_check -> OK.
+Counts in target: categories=2 suppliers=2 products=4 movements=1 (matches source)
+Selected rows: product 1 USB-C Dock price 2499.00 stock 5 (Electronics/Northstar);
+  movement id 1 product 1 quantity 5.
+inventory_report in target: 4 rows, product 1 stock 5.
+Discriminating probe: in a transaction set TARGET product 2 stock=99;
+  target view showed 99 for product 2 while SOURCE product 2 stayed 0.
+  After rollback both were 0. Repeated after re-running release/views.sql: 99 again.
+Constraint probes on target (all rejected, counts unchanged 4/1, stock 5):
+  stock=-1 -> ERROR 3819 chk_products_stock_nonnegative
+  movement quantity=0 -> ERROR 3819 chk_stock_movements_quantity_positive
+  product category_id=999999 -> ERROR 1452 fk_products_category
+  category 'electronics' -> ERROR 1062 uk_product_categories_name (case-insensitive)
+Source after restore: products=4 movements=1 product1 stock=5 (untouched).

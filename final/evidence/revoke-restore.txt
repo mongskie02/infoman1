@@ -1,0 +1,21 @@
+Week18 report-account revoke/restore evidence (disposable MySQL 26.7.0)
+Date: 2026-12-11
+Identity: compro2_report@localhost (generated local password, temp only, deleted)
+
+BEFORE: fresh report session SELECT COUNT(view)=4 (allowed). Base-table
+  UPDATE products -> ERROR 1142 (expected throughout).
+MAINTAINER: REVOKE SELECT ON compro2_finals.inventory_report
+  FROM 'compro2_report'@'localhost';
+  SHOW GRANTS afterwards: only GRANT USAGE ON *.* (no database privileges left).
+AFTER REVOKE (fresh sessions):
+  - connecting with compro2_finals as default DB -> ERROR 1044 Access denied
+    to database 'compro2_finals'
+  - SELECT compro2_finals.inventory_report (no default DB) -> ERROR 1142
+    SELECT denied for table 'inventory_report'
+MAINTAINER: GRANT SELECT ON compro2_finals.inventory_report
+  TO 'compro2_report'@'localhost'; SHOW GRANTS shows the grant again.
+AFTER RESTORE (fresh session): SELECT COUNT(view)=4 (allowed again).
+
+Conclusion: the view grant is the report account's only privilege; revoking
+it removes all access, re-granting restores exactly the same read access.
+No base-table privilege was ever granted at any point.

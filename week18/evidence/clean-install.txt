@@ -1,0 +1,28 @@
+Week17 clean-install evidence (disposable MySQL instance, port 3308)
+Date: 2026-12-11
+Server: MySQL 26.7.0 (mysqld --initialize-insecure, temp datadir, root no password - disposable only)
+Source database: compro2_finals (created by release/schema.sql)
+
+Commands (maintainer session, in execution order):
+  mysql < release/schema.sql        -> OK (no output)
+  mysql compro2_finals < release/seed.sql   -> OK
+  mysql compro2_finals < release/views.sql  -> inventory_report created,
+      DEFINER=`root`@`localhost`, SQL SECURITY DEFINER
+  mysql < local copy of release/access_control.sql (password placeholders
+      replaced in a temp file outside the repo) -> OK
+
+Seed verification on compro2_finals:
+categories=2 suppliers=2 products=4 movements=0
+inventory_report rows:
+  1 USB-C Dock     Electronics Northstar Supply 2499.00 stock 0
+  2 Wireless Mouse Electronics Cebu Tech        799.00 stock 0
+  3 Desk Lamp      Office      Northstar Supply 1299.00 stock 0
+  4 Notebook Set   Office      Cebu Tech         249.00 stock 0
+SHOW CREATE TABLE products includes:
+  CONSTRAINT chk_products_stock_nonnegative CHECK (stock >= 0)
+  fk_products_category, fk_products_supplier
+
+Source grants (SHOW GRANTS):
+compro2_app@localhost: SELECT,INSERT,UPDATE,DELETE on product_categories/products;
+  SELECT on suppliers; SELECT,INSERT on stock_movements. USAGE on *.* only.
+compro2_report@localhost: SELECT on compro2_finals.inventory_report only.

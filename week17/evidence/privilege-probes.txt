@@ -1,0 +1,21 @@
+Week17 privilege probes (fresh sessions, disposable MySQL 3308)
+Date: 2026-12-11
+Passwords generated locally per run, kept only in a temp file outside the
+repo, never printed, and deleted with the temp instance. Redacted here.
+
+SOURCE compro2_finals:
+compro2_app: USER()=CURRENT_USER()=compro2_app@localhost, DATABASE()=compro2_finals
+  CREATE TABLE week17_runtime_probe -> ERROR 1142 CREATE denied (expected)
+compro2_report: view SELECT COUNT(*)=4 (allowed)
+  SELECT * FROM products -> ERROR 1142 SELECT denied (expected)
+  UPDATE products -> ERROR 1142 denied (expected)
+
+RESTORED TARGET compro2_restore_check (after target grants re-provisioned):
+compro2_app: CURRENT_USER()=compro2_app@localhost, DATABASE()=compro2_restore_check,
+  products COUNT=4 visible (allowed)
+  CREATE TABLE week17_target_probe -> ERROR 1142 CREATE denied (expected)
+compro2_report: target inventory_report COUNT=4, product 1 = USB-C Dock stock 5
+  SELECT * FROM products -> ERROR 1142 SELECT denied (expected)
+
+Conclusion: least-privilege holds on source AND after restore once grants are
+re-provisioned for the target database name (see restore_report.md R2).

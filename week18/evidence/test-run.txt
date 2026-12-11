@@ -1,0 +1,11 @@
+Week17 application test evidence (frozen F4 working tree)
+Date: 2026-12-11
+Application: C:\Users\Maureen Angelo\finals (branch finals, HEAD ece0661 + uncommitted changes listed in checkpoint.md)
+Commands:
+  .\mvnw.cmd test                 -> Tests run: 19, Failures: 0, Errors: 0, Skipped: 0, BUILD SUCCESS (H2 profile)
+  .\mvnw.cmd package -DskipTests  -> BUILD SUCCESS, target/webdev2-finals-1.0.0-finals.jar
+Maven 3.9.11, JDK 24.0.2 (release 17), Spring Boot 3.5.6, H2 2.3.232.
+Coverage: startup, login/logout, reader denial, CRUD, validation, duplicate
+category, report filtering, restock success + post-write rollback (service level).
+Limit: H2 suite is application evidence only. Real-MySQL constraint, privilege,
+backup/restore and app-on-MySQL evidence is in the other week17 evidence files.
